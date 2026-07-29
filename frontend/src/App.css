@@ -1,0 +1,18 @@
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 32px;
+}
+
+main {
+  margin-top: 48px;
+}
+
+h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+p {
+  color: #6b7280;
+}
