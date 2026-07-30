@@ -7,8 +7,14 @@ Yolanda‘s Reading Work Station
 - 阅读进度
 - 阅读时长
 - AI总结：阅读习惯、偏好书籍种类
-- AI整理阅读笔记
-
+- AI整理阅读笔记:
+"
+AI 根据你的阅读记录生成：
+This Week's Reading Reflection
+例如：
+This week, you finished 2 chapters of Atomic Habits. Your notes focused on identity-based habits and long-term consistency. Compared with last week, you read 35% more and collected 8 favorite quotes.
+这才是真正的 Reading Companion。
+"
 
 ## 特点
 🍎 Apple 风格极简设计

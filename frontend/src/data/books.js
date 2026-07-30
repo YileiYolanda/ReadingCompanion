@@ -1,9 +1,18 @@
 const books = [
   {
-    id: 1,
-    title: "Atomic Habits",
-    author: "James Clear",
-    progress: 68,
+  id:1,
+
+  title:"Atomic Habits",
+
+  author:"James Clear",
+
+  currentPage:168,
+
+  totalPages:248,
+
+  progress:68,
+
+  lastReadAt:"Today"
   },
   {
     id: 2,
