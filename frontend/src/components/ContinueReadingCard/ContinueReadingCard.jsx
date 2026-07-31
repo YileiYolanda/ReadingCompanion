@@ -1,6 +1,9 @@
 import "./ContinueReadingCard.css";
+import { calculateProgress } from "../../utils/bookUtils";
 
 function ContinueReadingCard({ book }) {
+  const progress = calculateProgress(book);
+
   return (
     <section className="continue-card">
       <img
@@ -22,12 +25,12 @@ function ContinueReadingCard({ book }) {
         <div
             className="progress-fill"
             style={{
-            width: `${book.progress}%`,
+            width: `${progress}%`,
             }}
         ></div>
         </div>
 
-        <span>{book.progress}% Completed</span>
+        <span>{progress}% Completed</span>
 
         <p className="last-read">
           Last read: {book.lastReadAt}

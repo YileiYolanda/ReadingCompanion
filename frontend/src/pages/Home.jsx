@@ -6,6 +6,9 @@ import ReflectionCard from "../components/ReflectionCard/ReflectionCard";
 import FloatingButton from "../components/FloatingButton/FloatingButton";
 
 function Home() {
+  const currentBook = books.find((book) => {
+    return book.status === "reading";
+  });
   return (
     <main>
       <Greeting />
@@ -15,7 +18,7 @@ function Home() {
       />
 
       <ContinueReadingCard
-        book={books[0]}
+        book={currentBook}
       />
 
       <SectionTitle
@@ -23,7 +26,7 @@ function Home() {
       />
 
       <ReflectionCard
-        book={books[0]}
+        book={currentBook}
       />
 
       <FloatingButton />
