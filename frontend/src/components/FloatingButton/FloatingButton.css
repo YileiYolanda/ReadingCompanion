@@ -1,0 +1,31 @@
+.floating-button {
+  position: fixed;
+
+  right: 40px;
+
+  bottom: 40px;
+
+  width: 64px;
+
+  height: 64px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #f472b6;
+
+  color: white;
+
+  font-size: 34px;
+
+  cursor: pointer;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,.18);
+
+  transition: all .25s ease;
+}
+
+.floating-button:hover {
+  transform: scale(1.08);
+}

@@ -1,30 +1,22 @@
 const books = [
   {
-  id:1,
+    id:1,
 
-  title:"Atomic Habits",
+    title:"Atomic Habits",
 
-  author:"James Clear",
+    author:"James Clear",
 
-  currentPage:168,
+    cover:"/covers/atomic-habits.jpg",
 
-  totalPages:248,
+    currentPage:168,
 
-  progress:68,
+    totalPages:248,
 
-  lastReadAt:"Today"
-  },
-  {
-    id: 2,
-    title: "Deep Work",
-    author: "Cal Newport",
-    progress: 25,
-  },
-  {
-    id: 3,
-    title: "Clean Code",
-    author: "Robert C. Martin",
-    progress: 90,
+    progress:68,
+
+    lastReadAt:"Today",
+
+    reflection:"Identity is more important than goals."
   },
 ];
 

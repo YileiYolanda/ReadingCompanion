@@ -3,9 +3,11 @@ import "./ContinueReadingCard.css";
 function ContinueReadingCard({ book }) {
   return (
     <section className="continue-card">
-      <div className="cover-placeholder">
-        📕
-      </div>
+      <img
+        className="book-cover"
+        src={book.cover}
+        alt={book.title}
+      />
 
       <div className="book-info">
         <h3>{book.title}</h3>

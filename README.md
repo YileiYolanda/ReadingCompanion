@@ -22,6 +22,7 @@ This week, you finished 2 chapters of Atomic Habits. Your notes focused on ident
 📚 像 Apple Books 一样展示书籍
 ✨ 像 Notion 一样干净的编辑体验
 🤖 后期加入 AI 自动总结和书籍封面获取
+📕 Add Book核心操作无论切换到哪个页面都会在右下角悬浮
 
 ## 代码架构
 ReadingCompanion/
@@ -32,3 +33,13 @@ ReadingCompanion/
 ├── assets/            ← 图标、图片
 ├── README.md
 └── .gitignore
+
+## 未来完善
+- Dynamic Greeting
+- On This Day
+- AI Summary
+- AI Cover Search
+- Reading Statistics
+- Dark Mode
+- 微动画
+- Responsive
