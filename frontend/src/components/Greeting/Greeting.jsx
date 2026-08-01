@@ -6,18 +6,16 @@ function Greeting() {
   let greeting = "";
 
   if (hour < 12) {
-    greeting = "Good Morning ☀️";
+    greeting = "Good Morning";
   } else if (hour < 18) {
-    greeting = "Good Afternoon 🌸";
+    greeting = "Good Afternoon";
   } else {
-    greeting = "Good Evening 🌙";
+    greeting = "Good Evening";
   }
 
   return (
     <section className="greeting">
       <h2>{greeting}, Yolanda</h2>
-
-      <p>Continue your reading journey.</p>
     </section>
   );
 }

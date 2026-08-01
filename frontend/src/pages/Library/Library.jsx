@@ -1,5 +1,5 @@
-import books from "../data/books";
-import BookCard from "../components/BookCard/BookCard";
+import books from "../../data/books";
+import BookCard from "../../components/BookCard/BookCard";
 
 function Library() {
   return (

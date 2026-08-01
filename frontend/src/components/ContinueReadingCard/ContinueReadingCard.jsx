@@ -1,5 +1,6 @@
 import "./ContinueReadingCard.css";
 import { calculateProgress } from "../../utils/bookUtils";
+import Button from "../Button/Button";
 
 function ContinueReadingCard({ book }) {
   const progress = calculateProgress(book);
@@ -36,9 +37,9 @@ function ContinueReadingCard({ book }) {
           Last read: {book.lastReadAt}
         </p>
 
-        <button>
+        <Button>
           Continue Reading →
-        </button>
+        </Button>
       </div>
     </section>
   );

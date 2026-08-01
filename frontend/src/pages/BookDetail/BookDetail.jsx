@@ -1,8 +1,8 @@
 import { useParams } from "react-router-dom";
 
-import books from "../data/books";
+import books from "../../data/books";
 
-import BookHero from "../components/BookHero/BookHero";
+import BookHero from "../../components/BookHero/BookHero";
 
 function BookDetail() {
 
