@@ -1,0 +1,36 @@
+.book-card{
+    width:180px;
+}
+
+.book-cover{
+    width:180px;
+    height:260px;
+
+    background:#f5f5f5;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:52px;
+
+    margin-bottom:16px;
+}
+
+.book-card h3{
+    font-size:18px;
+
+    font-weight:600;
+
+    margin:0;
+}
+
+.book-card p{
+    margin-top:6px;
+
+    color:#777;
+}
