@@ -3,7 +3,7 @@ import "./Header.css";
 function Header() {
   return (
     <header className="header">
-      <h1>Reading Companion</h1>
+      <h1 className="logo">Reading Companion</h1>
     </header>
   );
 }

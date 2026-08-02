@@ -1,5 +1,6 @@
 .continue-card {
   display: flex;
+
   gap: 28px;
 
   margin-top: 32px;
@@ -11,6 +12,15 @@
   border-radius: 24px;
 
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+
+  cursor: pointer;
+
+  transition:var(--transition);
+}
+
+.continue-card:hover{
+
+  transform:translateY(-4px);
 }
 
 .book-cover {
@@ -26,6 +36,24 @@
 
 .book-info {
   flex: 1;
+}
+
+.book-info h3{
+
+  margin:0;
+
+  font-size:var(--font-h3);
+
+  font-weight:600;
+}
+
+.book-info p{
+
+  margin-top:6px;
+
+  font-size:var(--font-body);
+
+  color:var(--color-text-secondary);
 }
 
 .progress-bar {

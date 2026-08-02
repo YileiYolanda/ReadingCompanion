@@ -1,12 +1,18 @@
 import "./ContinueReadingCard.css";
 import { calculateProgress } from "../../utils/bookUtils";
+import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 
 function ContinueReadingCard({ book }) {
   const progress = calculateProgress(book);
+  const navigate = useNavigate();
 
   return (
-    <section className="continue-card">
+    <section className="continue-card"
+    onClick={() => {
+        navigate(`/book/${book.id}`);
+    }}
+    >
       <img
         className="book-cover"
         src={book.cover}
@@ -31,14 +37,14 @@ function ContinueReadingCard({ book }) {
         ></div>
         </div>
 
-        <span>{progress}% Completed</span>
+        <span>{progress}% Read</span>
 
         <p className="last-read">
           Last read: {book.lastReadAt}
         </p>
 
         <Button>
-          Continue Reading →
+          Log Reading →
         </Button>
       </div>
     </section>

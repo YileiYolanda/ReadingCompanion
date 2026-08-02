@@ -1,10 +1,15 @@
 .section-title {
-  margin-top: 48px;
-  margin-bottom: 20px;
+   margin-top: 48px;
+   margin-bottom: 20px;
 }
 
-.section-title h2 {
-  font-size: 24px;
-  font-weight: 600;
-  color: #2d2d2d;
+.section-title h2{
+
+    margin:0;
+
+    font-size:var(--font-h2);
+
+    font-weight:600;
+
+    color:var(--color-text);
 }
