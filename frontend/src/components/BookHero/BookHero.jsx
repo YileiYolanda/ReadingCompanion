@@ -1,10 +1,17 @@
 import "./BookHero.css";
 
-import { calculateProgress } from "../../utils/bookUtils";
+import readingSessions from "../../data/readingSessions";
+
+import{
+  calculateReadingProgress,
+  getLatestReadingSession
+} from "../../utils/bookUtils";
 
 function BookHero({ book }) {
 
-  const progress = calculateProgress(book);
+  const latestSession = getLatestReadingSession(book.id, readingSessions);
+  const currentPage = latestSession?.pageReached ?? 0;
+  const progress = calculateReadingProgress(currentPage, book.totalPages);
 
   return (
     <section className="book-hero">
@@ -22,7 +29,7 @@ function BookHero({ book }) {
         </p>
 
         <p className="pages">
-          {book.currentPage} / {book.totalPages} pages
+          {currentPage} / {book.totalPages} pages
         </p>
 
         <div className="progress-bar">

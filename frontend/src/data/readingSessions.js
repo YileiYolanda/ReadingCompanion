@@ -3,7 +3,7 @@ const readingSessions = [
     id: 1,
     bookId: 1,
     createdAt: "2026-09-30T00:30:00",
-    pageReached: 168,
+    pageReached: 200,
     reflection: "Identity is more important than goals.",
     quotes: []
   },

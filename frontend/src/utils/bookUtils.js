@@ -18,8 +18,15 @@ export function getLatestReadingSession(bookId, readingSessions) {
   }
 
   const sortedSessions = [...bookSessions].sort((a, b) => {
-    return new Date(b.createdAt) - new Date(a.createdAt);
+    return new Date(b.createdAt) - new Date(a.createdAt);//按照时间从新到旧排列
   });
 
   return sortedSessions[0];
+}
+
+export function calculateReadingProgress(currentPage, totalPages) {
+  if (totalPages <= 0) {
+    return 0;
+  }
+   return Math.round((currentPage / totalPages) * 100);
 }

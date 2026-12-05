@@ -1,6 +1,13 @@
 # ReadingCompanion
 Yolanda‘s Reading Work Station
 
+## 启动
+
+```
+cd Path\to\ReadingCompanion\frontend
+npm run dev
+```
+
 ## 设计初衷
 由于一直找不到一款完美符合我的阅读记录需求的App，于是我决定为自己量身定制一款
 书名、阅读日期、作者、喜欢的句子、自己的感想以及AI自动匹配高清封面是最基本的需求，在此基础上还将不断优化完善，实现：
