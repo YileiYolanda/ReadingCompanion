@@ -1,10 +1,17 @@
 import "./ContinueReadingCard.css";
-import { calculateProgress } from "../../utils/bookUtils";
+import readingSession from "../../data/readingSessions";
+import {
+  calculateReadingProgress,
+  getLatestReadingSession,
+} from "../../utils/bookUtils";
+
 import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 
 function ContinueReadingCard({ book }) {
-  const progress = calculateProgress(book);
+  const latestSession = getLatestReadingSession(book.id, readingSession);
+  const currentPage = latestSession?.pageReached ?? 0;
+  const progress = calculateReadingProgress(currentPage, book.totalPages);
   const navigate = useNavigate();
 
   return (
@@ -25,7 +32,7 @@ function ContinueReadingCard({ book }) {
         <p>{book.author}</p>
 
         <p className="page-info">
-          {book.currentPage} / {book.totalPages} pages
+          {currentPage} / {book.totalPages} pages
         </p>
 
         <div className="progress-bar">
