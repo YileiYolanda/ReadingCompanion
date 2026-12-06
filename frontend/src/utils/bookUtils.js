@@ -30,3 +30,35 @@ export function calculateReadingProgress(currentPage, totalPages) {
   }
    return Math.round((currentPage / totalPages) * 100);
 }
+
+export function formatLastReadAt(createdAt){
+  if (!createdAt) {
+    return "Not started";
+  }
+
+  const now = new Date();
+  const readDate = new Date(createdAt);
+
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const readingDay = new Date(readDate.getFullYear(), readDate.getMonth(), readDate.getDate());
+
+  const diffDays = Math.floor((today - readingDay) / (1000 * 60 * 60 * 24));
+
+  if (diffDays === 0) {
+    return "Today";
+  }
+
+  if (diffDays === 1) {
+    return "Yesterday";
+  }
+
+  if (diffDays > 1 && diffDays < 7) {
+    return `${diffDays} days ago`;
+  }
+
+  return readDate.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}

@@ -1,17 +1,19 @@
 import "./ContinueReadingCard.css";
-import readingSession from "../../data/readingSessions";
+import readingSessions from "../../data/readingSessions";
 import {
   calculateReadingProgress,
   getLatestReadingSession,
+  formatLastReadAt
 } from "../../utils/bookUtils";
 
 import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 
 function ContinueReadingCard({ book }) {
-  const latestSession = getLatestReadingSession(book.id, readingSession);
-  const currentPage = latestSession?.pageReached ?? 0;
-  const progress = calculateReadingProgress(currentPage, book.totalPages);
+  const latestSession = getLatestReadingSession(book.id, readingSessions); //最新阅读记录
+  const currentPage = latestSession?.pageReached ?? 0; //当前阅读页码，没有则为0
+  const progress = calculateReadingProgress(currentPage, book.totalPages); //当前页数占总页数的百分比
+  const lastReadAt = formatLastReadAt(latestSession?.createdAt); //将阅读时间转换为日期文本
   const navigate = useNavigate();
 
   return (
@@ -47,10 +49,14 @@ function ContinueReadingCard({ book }) {
         <span>{progress}% Read</span>
 
         <p className="last-read">
-          Last read: {book.lastReadAt}
+          Last read: {lastReadAt}
         </p>
 
-        <Button>
+        <Button
+          onClick={(event) => {
+            event.stopPropagation();
+          }}
+        >
           Log Reading →
         </Button>
       </div>
