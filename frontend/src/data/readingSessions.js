@@ -25,6 +25,15 @@ const readingSessions = [
     reflection:
       "Education is not just learning facts; it changes how we see the world.",
     quotes: []
+  },
+
+  {
+    id: 4,
+    bookId: 1,
+    createdAt: "2026-12-07T23:36:00+08:00",
+    pageReached: 200,
+    reflection: "",
+    quotes: []
   }
 ];
 

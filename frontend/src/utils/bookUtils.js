@@ -62,3 +62,11 @@ export function formatLastReadAt(createdAt){
     year: "numeric",
   });
 }
+
+export function getLastReflection(bookId, readingSessions){
+  const reflectionSessions = readingSessions.filter((session) => {
+    return session.reflection?.trim();
+  }); //排除没有写感想的记录
+
+  return getLatestReadingSession(bookId, reflectionSessions); //获取最新记录
+}
