@@ -7,18 +7,17 @@ function BookCard({ book }) {
       to={`/book/${book.id}`}
       className="book-card"
     >
-
-      {/* 展示书籍封面 */}
+      {/* 书籍封面 */}
       <img
-        className="book-cover"
+        className="book-card-cover"
         src={book.cover}
         alt={book.title}
       />
 
-      {/* 展示书名 */}
+      {/* 书名 */}
       <h3>{book.title}</h3>
 
-      {/* 展示作者 */}
+      {/* 作者 */}
       <p>{book.author}</p>
 
     </Link>
