@@ -1,120 +1,107 @@
-.book-hero{
 
-  display:flex;
+/* 书籍详情页整体布局 */
+.book-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 
-  flex-direction:column;
-
-  align-items:center;
-
-  text-align:center;
-
-  padding:32px 0 48px;
+    padding: 32px 0 48px;
 }
 
-.book-cover{
+/* 书籍封面 */
+.book-hero-cover {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
 
-  width:220px;
+    display: block;
+    object-fit: contain;
 
-  border-radius:20px;
+    border-radius: 18px;
 
-  box-shadow:0 12px 30px rgba(0,0,0,.12);
-
-  margin-bottom:28px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
-.book-meta h1{
-
-  margin:0;
-
-  font-size:var(--font-h1);
-
-  font-weight:700;
-}
-
+/* 书名 */
 .book-hero h1 {
-  font-size: 36px;
-  margin: 0;
+    margin: 0;
+
+    font-size: var(--font-h1);
+    font-weight: 700;
 }
 
-.author{
+/* 作者 */
+.book-hero .author {
+    margin-top: 10px;
 
-  margin-top:10px;
-
-  color:var(--color-text-secondary);
-
-  font-size:var(--font-body);
+    color: var(--color-text-secondary);
+    font-size: var(--font-body);
 }
 
-.pages{
+/* 当前阅读页码 */
+.book-hero .pages {
+    margin-top: 18px;
 
-  margin-top:18px;
-
-  font-size:15px;
-
-  color:var(--color-text-secondary);
+    font-size: var(--font-caption);
+    color: var(--color-text-secondary);
 }
 
-.progress-bar{
+/* 阅读进度条背景 */
+.book-hero .progress-bar {
+    width: 280px;
+    max-width: 100%;
+    height: 8px;
 
-  width:280px;
+    margin: 18px auto;
 
-  height:8px;
+    border-radius: 999px;
+    overflow: hidden;
 
-  margin:18px auto;
-
-  border-radius:999px;
-
-  overflow:hidden;
-
-  background:#ECECEC;
+    background: #ECECEC;
 }
 
-.progress-fill{
+/* 阅读进度条填充部分 */
+.book-hero .progress-fill {
+    height: 100%;
 
-  height:100%;
+    border-radius: 999px;
 
-  border-radius:999px;
-
-  background:var(--color-primary);
+    background: var(--color-primary);
 }
 
-.book-hero span {
-  color: #666;
+/* 阅读进度信息布局 */
+.book-hero .progress-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+    margin-top: 8px;
 }
 
-.progress-info{
-
-  display:flex;
-
-  flex-direction:column;
-
-  align-items:center;
-
-  gap:18px;
-
-  margin-top:8px;
+/* 阅读进度百分比 */
+.book-hero .progress-info span {
+    color: var(--color-text-secondary);
 }
 
-.continue-button{
+/* Log Reading 按钮 */
+.book-hero .continue-button {
+    padding: 12px 28px;
 
-  padding:12px 28px;
+    border: none;
+    border-radius: 999px;
 
-  border:none;
+    background: var(--color-primary);
+    color: white;
 
-  border-radius:999px;
+    font-size: 15px;
+    cursor: pointer;
 
-  background:var(--color-primary);
-
-  color:white;
-
-  font-size:15px;
-
-  cursor:pointer;
-
-  transition:var(--transition);
+    transition: var(--transition);
 }
 
-.continue-button:hover{
-
-  transform:translateY(-2px);
+/* 按钮悬停效果 */
+.book-hero .continue-button:hover {
+    transform: translateY(-2px);
 }

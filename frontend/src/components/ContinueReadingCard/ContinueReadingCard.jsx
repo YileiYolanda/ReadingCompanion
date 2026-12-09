@@ -23,7 +23,7 @@ function ContinueReadingCard({ book }) {
     }}
     >
       <img
-        className="book-cover"
+        className="continue-book-cover"
         src={book.cover}
         alt={book.title}
       />

@@ -19,7 +19,7 @@ function BookHero({ book }) {
       <img
         src={book.cover}
         alt={book.title}
-        className="book-cover"
+        className="book-hero-cover"
       />
       <div className="book-meta">
         <h1>{book.title}</h1>
