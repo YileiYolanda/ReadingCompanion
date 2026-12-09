@@ -23,15 +23,18 @@
   transform:translateY(-4px);
 }
 
-.book-cover {
-  width: 140px;
-  height: 200px;
+.continue-book-cover {
+    width: 140px;
+    height: auto;
 
-  object-fit: cover;
+    flex-shrink: 0;
+    align-self: flex-start;
 
-  border-radius: 18px;
+    object-fit: contain;
 
-  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
 .book-info {
