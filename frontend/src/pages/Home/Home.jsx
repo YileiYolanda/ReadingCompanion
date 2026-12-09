@@ -24,7 +24,7 @@ function Home() {
       />
 
       <SectionTitle
-        title="Today's Reflection"
+        title="Latest Reflection"
       />
 
       <ReflectionCard
