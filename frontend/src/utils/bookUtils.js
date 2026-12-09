@@ -1,13 +1,3 @@
-export function calculateProgress(book) {
-  if (book.totalPages <= 0) {
-    return 0;
-  }
-
-  return Math.round(
-    (book.currentPage / book.totalPages) * 100
-  );
-}
-
 // 获取最新的阅读记录
 export function getLatestReadingSession(bookId, readingSessions) {
   // 根据 bookId 筛选出属于这本书的所有阅读记录
