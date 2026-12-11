@@ -16,9 +16,9 @@
 
 .button.primary{
 
-    background:var(--color-primary);
-
-    color:white;
+    background: var(--color-button);
+    
+    color: var(--color-button-text);
 
 }
 

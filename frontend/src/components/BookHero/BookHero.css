@@ -8,6 +8,18 @@
 
     padding: 32px 0 48px;
 }
+.book-hero .progress-bar {
+    background: var(--color-progress-track);
+}
+
+.book-hero .progress-fill {
+    background: var(--color-progress);
+}
+
+.book-hero .continue-button {
+    background: var(--color-button);
+    color: var(--color-button-text);
+}
 
 /* 书籍封面 */
 .book-hero-cover {
