@@ -1,73 +1,55 @@
 :root {
+    /* ===== Brand Colors 品牌基础色 ===== */
 
-  /* ========= Colors ========= */
+    --color-primary: #C8839C;
+    --color-primary-light: #F5DAE3;
+    --color-secondary: #B5C9D9;
+    --color-white: #FFFFFF;
 
-  --color-primary: #C8839C;
 
-  --color-primary-light: #F5DAE3;
+    /* ===== Semantic Colors 功能颜色 ===== */
 
-  --color-secondary: #B5C9D9;
+    /* 页面与卡片 */
+    --color-background: var(--color-primary-light);
+    --color-surface: var(--color-white);
+    --color-header: var(--color-primary);
 
-  --color-background: #FFFFFF;
+    /* 阅读进度条 */
+    --color-progress: var(--color-primary);
+    --color-progress-track: #ECECEC;
 
-  --color-surface: #F8F6F7;
+    /* 按钮 */
+    --color-button: var(--color-secondary);
+    --color-button-text: #1D1D1F;
 
-  --color-text: #1D1D1F;
+    /* 文字 */
+    --color-text: #1D1D1F;
+    --color-text-secondary: #6E6E73;
+    --color-header-text: var(--color-text);
 
-  --color-text-secondary: #6E6E73;
+    /* 边框 */
+    --color-border: #ECECEC;
 
-  --color-border: #ECECEC;
+    /* 字体 */
 
-  /* ========= Radius ========= */
+    --font-display: 40px;
 
-  --radius-small: 12px;
+    --font-h1: 34px;
 
-  --radius-medium: 20px;
+    --font-h2: 24px;
 
-  --radius-large: 28px;
+    --font-h3: 20px;
 
-  /* ========= Spacing ========= */
+    --font-body: 16px;
 
-  --space-xs: 8px;
+    --font-caption: 14px;
 
-  --space-sm: 16px;
+    --font-weight-bold: 700;
 
-  --space-md: 24px;
+    --font-weight-medium: 600;
 
-  --space-lg: 40px;
+    --font-weight-regular: 400;
 
-  --space-xl: 64px;
-
-  /* ========= Shadow ========= */
-
-  --shadow-card:
-      0 10px 30px rgba(0,0,0,.05);
-
-  /* ========= Transition ========= */
-
-  --transition:
-      all .25s ease;
-
-  /* ========= Typography ========= */
-
-  --font-display: 40px;
-
-  --font-h1: 34px;
-
-  --font-h2: 24px;
-
-  --font-h3: 20px;
-
-  --font-body: 16px;
-
-  --font-caption: 14px;
-
-  --font-weight-bold: 700;
-
-  --font-weight-medium: 600;
-
-  --font-weight-regular: 400;
-
-  --line-height: 1.5;
+    --line-height: 1.5;
 
 }
