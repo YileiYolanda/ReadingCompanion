@@ -121,4 +121,8 @@
     .book-hero .book-meta {
         width: 100%;
     }
+
+    .book-hero .continue-button {
+        width: 100%;
+    }
 }

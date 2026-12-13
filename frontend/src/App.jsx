@@ -7,27 +7,29 @@ import BookDetail from "./pages/BookDetail/BookDetail";
 
 function App() {
   return (
-    <div className="app">
+    <>
       <Header />
+      
+      <div className="app">
+        <Routes>
+          <Route
+            path="/"
+            element={<Home />}
+          />
 
-      <Routes>
-        <Route
-          path="/"
-          element={<Home />}
-        />
+          <Route
+            path="/library"
+            element={<Library />}
+          />
 
-        <Route
-          path="/library"
-          element={<Library />}
-        />
+          <Route
+            path="/book/:id"
+            element={<BookDetail />}
+          />
+        </Routes>
 
-        <Route
-          path="/book/:id"
-          element={<BookDetail />}
-        />
-      </Routes>
-
-    </div>
+      </div>
+    </>
   );
 }
 
