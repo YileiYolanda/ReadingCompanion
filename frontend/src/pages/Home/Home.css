@@ -1,6 +1,25 @@
-.home{
+.home {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+}
 
-  display:flex;
+.home .greeting {
+    margin-bottom: 24px;
+}
 
-  flex-direction:column;
+/* 标题与下方卡片的距离 */
+.home .section-title {
+    margin-bottom: 16px;
+}
+
+/* 第一个标题不额外增加顶部留白 */
+.home .greeting + .section-title {
+    margin-top: 0;
+}
+
+/* 避免卡片上边距与标题下边距叠加 */
+.home .continue-card,
+.home .reflection-card {
+    margin-top: 0;
 }

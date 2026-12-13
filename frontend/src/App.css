@@ -1,7 +1,7 @@
 .app {
   max-width: 960px;
   margin: 0 auto;
-  padding: 64px 32px;
+  padding: 24px 32px 64px;
 }
 
 main {

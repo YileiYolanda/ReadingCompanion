@@ -1,23 +1,23 @@
 import "./Greeting.css";
 
 function Greeting() {
-  const hour = new Date().getHours();
+    const hour = new Date().getHours();
 
-  let greeting = "";
+    let message;
 
-  if (hour < 12) {
-    greeting = "Good Morning";
-  } else if (hour < 18) {
-    greeting = "Good Afternoon";
-  } else {
-    greeting = "Good Evening";
-  }
+    if (hour < 12) {
+        message = "A little reading to start your day.";
+    } else if (hour < 18) {
+        message = "Take a break with a few pages.";
+    } else {
+        message = "Unwind with a good book.";
+    }
 
-  return (
-    <section className="greeting">
-      <h2>{greeting}, Yolanda</h2>
-    </section>
-  );
+    return (
+        <div className="greeting">
+            <p>{message}</p>
+        </div>
+    );
 }
 
 export default Greeting;
