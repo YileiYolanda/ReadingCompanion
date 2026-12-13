@@ -22,8 +22,34 @@
     color: var(--color-header-text);
 }
 
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-nav a {
+    padding: 10px 14px;
+    border-radius: 10px;
+
+    font-size: var(--font-body);
+    white-space: nowrap;
+}
+
+.header-nav a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.header-nav a.active {
+    background: rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+}
+
 @media (max-width: 640px) {
     .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
         padding: 14px 20px;
     }
 

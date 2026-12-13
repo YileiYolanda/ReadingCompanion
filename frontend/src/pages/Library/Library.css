@@ -7,11 +7,12 @@
     padding: 32px 24px;
 }
 
-/* 页面标题 */
-.library h1 {
-    font-size: var(--font-h1);
+/* 书架数量统计 */
+.library-summary {
+    margin: 0 0 24px;
 
-    margin: 0 0 32px;
+    font-size: var(--font-body);
+    color: var(--color-text-secondary);
 }
 
 /* 书籍网格布局 */

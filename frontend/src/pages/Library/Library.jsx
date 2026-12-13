@@ -6,7 +6,9 @@ function Library() {
   return (
     <main className="library">
 
-      <h1>My Library</h1>
+      <p className="library-summary">
+        {books.length} {books.length === 1 ? "book" : "books"} in your library
+      </p>
 
       {/* 遍历所有书籍，生成书籍卡片 */}
       <div className="book-grid">
