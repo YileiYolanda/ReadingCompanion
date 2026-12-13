@@ -48,3 +48,17 @@
     font-size: var(--font-caption);
     color: var(--color-text-secondary);
 }
+
+/* 阅读状态 */
+.book-card .book-card-status {
+    align-self: flex-start;
+    margin-top: 12px;
+    padding: 4px 10px;
+
+    border-radius: 999px;
+    background: var(--color-background);
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-caption);
+    line-height: 1.4;
+}

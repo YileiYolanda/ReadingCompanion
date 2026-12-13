@@ -24,3 +24,20 @@
 
     gap: 32px;
 }
+
+/* 书架内的卡片间距由网格管理 */
+.library .book-card {
+    margin-top: 0;
+}
+
+/* 手机书架：每行两本 */
+@media (max-width: 640px) {
+    .library .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 16px;
+    }
+
+    .library .book-card {
+        padding: 12px;
+    }
+}

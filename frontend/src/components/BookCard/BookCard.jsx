@@ -1,25 +1,31 @@
 import "./BookCard.css";
 import { Link } from "react-router-dom";
 
+const statusLabels = {
+  reading: "Reading",
+  finished: "Finished",
+  wishlist: "Want to Read",
+};
+
 function BookCard({ book }) {
   return (
     <Link
       to={`/book/${book.id}`}
       className="book-card"
     >
-      {/* 书籍封面 */}
       <img
         className="book-card-cover"
         src={book.cover}
         alt={book.title}
       />
 
-      {/* 书名 */}
       <h3>{book.title}</h3>
 
-      {/* 作者 */}
       <p>{book.author}</p>
 
+      <span className="book-card-status">
+        {statusLabels[book.status]}
+      </span>
     </Link>
   );
 }
