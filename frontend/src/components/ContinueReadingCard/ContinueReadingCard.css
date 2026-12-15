@@ -129,3 +129,27 @@
   color: #999;
   font-size: 14px;
 }
+
+/* 手机上的继续阅读卡片 */
+@media (max-width: 640px) {
+    .continue-card {
+        flex-direction: column;
+        gap: 24px;
+        padding: 20px;
+    }
+
+    .continue-card .continue-book-cover {
+        width: 140px;
+        max-width: 100%;
+        align-self: center;
+    }
+
+    .continue-card .book-info {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .continue-card .book-info button {
+        width: 100%;
+    }
+}
