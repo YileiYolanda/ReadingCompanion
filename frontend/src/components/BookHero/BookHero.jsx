@@ -9,6 +9,7 @@ import {
   calculateReadingProgress,
   getLatestReadingSession,
 } from "../../utils/bookUtils";
+import LogReadingDialog from "../LogReadingDialog/LogReadingDialog";
 
 function BookHero({ book }) {
   const logDialogRef = useRef(null);
@@ -95,51 +96,14 @@ function BookHero({ book }) {
         </div>
       </div>
 
-      <dialog
-        ref={logDialogRef}
-        className="log-reading-dialog"
-        aria-labelledby="log-reading-title"
-      >
-        <form onSubmit={handleSave}>
-          <h2 id="log-reading-title">Log Reading</h2>
-          <p>{book.title}</p>
-
-          <div className="log-reading-field">
-            <label htmlFor="page-reached">Page reached</label>
-
-            <input
-              id="page-reached"
-              name="pageReached"
-              type="number"
-              min="0"
-              max={book.totalPages}
-              step="1"
-              value={draftPage}
-              onChange={(event) => setDraftPage(event.target.value)}
-              aria-describedby="page-reached-hint"
-              required
-            />
-
-            <small id="page-reached-hint">
-              Enter a page from 0 to {book.totalPages}.
-            </small>
-          </div>
-          {saveError && <p role="alert">{saveError}</p>}
-          <div className="log-reading-actions">
-            <button
-              type="button"
-              className="continue-button"
-              onClick={() => logDialogRef.current.close()}
-            >
-              Cancel
-            </button>
-
-            <button type="submit" className="continue-button">
-              Save
-            </button>
-          </div>
-        </form>
-      </dialog>
+      <LogReadingDialog
+        dialogRef={logDialogRef}
+        book={book}
+        draftPage={draftPage}
+        onPageChange={setDraftPage}
+        onSave={handleSave}
+        saveError={saveError}
+      />
     </section>
   );
 }
