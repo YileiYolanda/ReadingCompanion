@@ -12,7 +12,11 @@ import {
 import LogReadingDialog from "../LogReadingDialog/LogReadingDialog";
 
 function BookHero({ book }) {
+  // 引用弹窗元素，用于打开和关闭弹窗
   const logDialogRef = useRef(null);
+
+  // 初始化已保存的页码：
+  // 没有记录时使用 0；读取失败时使用 null
   const [currentPage, setCurrentPage] = useState(() => {
     try {
       const sessions = loadReadingSessions();
@@ -20,13 +24,33 @@ function BookHero({ book }) {
 
       return latestSession?.pageReached ?? 0;
     } catch {
-      return 0;
+      return null;
     }
   });
 
+  // 保存失败时显示的错误信息
   const [saveError, setSaveError] = useState("");
+
+  // 输入框中的草稿，点击 Save 后才保存
   const [draftPage, setDraftPage] = useState("");
 
+  // 所有 Hook 都调用完之后，再判断是否提前返回
+  if (currentPage === null) {
+    return (
+      <section className="book-hero">
+        <div className="book-meta">
+          <h1>{book.title}</h1>
+
+          {/* 读取失败时显示提示，不显示虚假的进度 */}
+          <p role="alert">
+            Could not load your reading progress. Please refresh and try again.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  // 读取成功后，根据当前页码计算阅读百分比
   const progress = calculateReadingProgress(currentPage, book.totalPages);
 
   function openLogDialog() {
