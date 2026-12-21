@@ -2,11 +2,13 @@ import "./ContinueReadingCard.css";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+// 浏览器存储：读取所有记录、保存一条新记录
 import {
   loadReadingSessions,
   saveReadingSession,
 } from "../../utils/readingStorage";
 
+// 从记录中获取最新进度，并转换为页面显示的格式
 import {
   calculateReadingProgress,
   getLatestReadingSession,
@@ -17,12 +19,20 @@ import Button from "../Button/Button";
 import LogReadingDialog from "../LogReadingDialog/LogReadingDialog";
 
 function ContinueReadingCard({ book }) {
+  // 用于跳转到当前书籍的详情页
   const navigate = useNavigate();
+
+  // 引用弹窗元素，调用它的 showModal() 和 close()
   const dialogRef = useRef(null);
 
+  // 输入框里的草稿；点击 Save 后才成为正式记录
   const [draftPage, setDraftPage] = useState("");
+
+  // 保存失败时，在弹窗里显示错误信息
   const [saveError, setSaveError] = useState("");
 
+  // 组件挂载时读取记录。
+  // 使用函数初始化，避免每次输入数字、重新渲染时都读取存储。
   const [readingData, setReadingData] = useState(() => {
     try {
       const sessions = loadReadingSessions();
@@ -36,6 +46,8 @@ function ContinueReadingCard({ book }) {
     }
   });
 
+  // 读取失败时显示提示，不把读取失败误当成“还没开始阅读”
+  // 所有 Hook 都放在这个提前 return 之前
   if (readingData.error) {
     return (
       <section className="continue-card">
@@ -46,24 +58,34 @@ function ContinueReadingCard({ book }) {
     );
   }
 
+  // 没有阅读记录时，从第 0 页开始
   const currentPage = readingData.latestSession?.pageReached ?? 0;
+
+  // 这些值可以从最新记录计算出来，不需要额外建立状态
   const progress = calculateReadingProgress(currentPage, book.totalPages);
   const lastReadAt = formatLastReadAt(
     readingData.latestSession?.createdAt
   );
 
+  // 打开弹窗：恢复已保存的页码，并清除上一次错误
   function openLogDialog(event) {
+    // 防止按钮点击继续传给整张卡片，导致跳转详情页
     event.stopPropagation();
+
     setDraftPage(String(currentPage));
     setSaveError("");
     dialogRef.current.showModal();
   }
 
+  // 提交表单：校验 → 存储 → 更新页面 → 关闭弹窗
   function handleSave(event) {
+    // 阻止浏览器默认提交表单，避免页面刷新
     event.preventDefault();
 
+    // 输入框的值是字符串，保存前转换为数字
     const page = Number(draftPage);
 
+    // 在浏览器表单校验之外，再检查一次页码是否合法
     if (
       draftPage.trim() === "" ||
       !Number.isInteger(page) ||
@@ -74,8 +96,11 @@ function ContinueReadingCard({ book }) {
     }
 
     try {
+      // 先写入 localStorage；失败时会跳到 catch
       const newSession = saveReadingSession(book.id, page);
 
+      // localStorage 不会自动更新 React 界面，
+      // 所以还需要更新状态，让页码、进度和日期立即变化
       setReadingData({
         latestSession: newSession,
         error: false,
@@ -84,16 +109,19 @@ function ContinueReadingCard({ book }) {
       setSaveError("");
       dialogRef.current.close();
     } catch {
+      // 保留弹窗和输入内容，让用户知道没有保存成功
       setSaveError("Could not save your reading. Please try again.");
     }
   }
 
   return (
     <>
+      {/* 点击卡片进入详情页；记录按钮单独处理点击 */}
       <section
         className="continue-card"
         onClick={() => navigate(`/book/${book.id}`)}
       >
+        {/* 书籍封面 */}
         <img
           className="continue-book-cover"
           src={book.cover}
@@ -101,13 +129,16 @@ function ContinueReadingCard({ book }) {
         />
 
         <div className="book-info">
+          {/* 书名和作者 */}
           <h3>{book.title}</h3>
           <p>{book.author}</p>
 
+          {/* 当前页码 / 总页数 */}
           <p className="page-info">
             {currentPage} / {book.totalPages} pages
           </p>
 
+          {/* 填充宽度由阅读百分比决定 */}
           <div className="progress-bar">
             <div
               className="progress-fill"
@@ -117,16 +148,19 @@ function ContinueReadingCard({ book }) {
 
           <span>{progress}% Read</span>
 
+          {/* 最近一次记录的时间，例如 Today */}
           <p className="last-read">
             Last read: {lastReadAt}
           </p>
 
+          {/* 打开记录弹窗，不跳转页面 */}
           <Button type="button" onClick={openLogDialog}>
             Log Reading →
           </Button>
         </div>
       </section>
 
+      {/* 弹窗放在卡片外，避免弹窗内的点击触发卡片跳转 */}
       <LogReadingDialog
         dialogRef={dialogRef}
         book={book}
