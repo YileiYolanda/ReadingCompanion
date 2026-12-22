@@ -18,7 +18,7 @@ import {
 import Button from "../Button/Button";
 import LogReadingDialog from "../LogReadingDialog/LogReadingDialog";
 
-function ContinueReadingCard({ book }) {
+function ContinueReadingCard({ book, onReadingSaved }) {
   // 用于跳转到当前书籍的详情页
   const navigate = useNavigate();
 
@@ -27,7 +27,10 @@ function ContinueReadingCard({ book }) {
 
   // 输入框里的草稿；点击 Save 后才成为正式记录
   const [draftPage, setDraftPage] = useState("");
-
+  // 本次阅读的感想草稿；只有点击 Save 才保存
+  const [draftReflection, setDraftReflection] = useState("");
+  // 本次摘录的草稿，取消后不保存
+  const [draftQuote, setDraftQuote] = useState("");
   // 保存失败时，在弹窗里显示错误信息
   const [saveError, setSaveError] = useState("");
 
@@ -73,6 +76,9 @@ function ContinueReadingCard({ book }) {
     event.stopPropagation();
 
     setDraftPage(String(currentPage));
+    // 每次打开都开始一条新记录，不重复带入上次感想
+    setDraftReflection("");
+    setDraftQuote("");
     setSaveError("");
     dialogRef.current.showModal();
   }
@@ -97,7 +103,7 @@ function ContinueReadingCard({ book }) {
 
     try {
       // 先写入 localStorage；失败时会跳到 catch
-      const newSession = saveReadingSession(book.id, page);
+      const newSession = saveReadingSession(book.id, page, draftReflection, draftQuote);
 
       // localStorage 不会自动更新 React 界面，
       // 所以还需要更新状态，让页码、进度和日期立即变化
@@ -108,6 +114,8 @@ function ContinueReadingCard({ book }) {
 
       setSaveError("");
       dialogRef.current.close();
+      // 通知父组件：记录已保存，可以刷新感想卡片
+      onReadingSaved?.();
     } catch {
       // 保留弹窗和输入内容，让用户知道没有保存成功
       setSaveError("Could not save your reading. Please try again.");
@@ -166,6 +174,10 @@ function ContinueReadingCard({ book }) {
         book={book}
         draftPage={draftPage}
         onPageChange={setDraftPage}
+        draftReflection={draftReflection}
+        onReflectionChange={setDraftReflection}
+        draftQuote={draftQuote}
+        onQuoteChange={setDraftQuote}
         onSave={handleSave}
         saveError={saveError}
       />

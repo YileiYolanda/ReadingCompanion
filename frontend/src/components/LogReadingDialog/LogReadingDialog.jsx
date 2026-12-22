@@ -6,6 +6,10 @@ function LogReadingDialog({
   book,
   draftPage,
   onPageChange,
+  draftReflection,
+  onReflectionChange,
+  draftQuote,
+  onQuoteChange,
   onSave,
   saveError,
 }) {
@@ -45,6 +49,35 @@ function LogReadingDialog({
           </small>
         </div>
 
+        {/* 摘录保存书中原句，与自己的感想分开记录 */}
+        <div className="log-reading-field">
+          <label htmlFor={`${id}-quote`}>Quote (optional)</label>
+          <textarea
+            id={`${id}-quote`}
+            name="quote"
+            rows={3}
+            value={draftQuote}
+            onChange={(event) => onQuoteChange(event.target.value)}
+            placeholder="A sentence worth keeping."
+          />
+        </div>
+
+        {/* 感想为选填，多行输入允许记录较长的想法 */}
+        <div className="log-reading-field">
+          <label htmlFor={`${id}-reflection`}>
+            Reflection (optional)
+          </label>
+
+          <textarea
+            id={`${id}-reflection`}
+            name="reflection"
+            rows={4}
+            value={draftReflection}
+            onChange={(event) => onReflectionChange(event.target.value)}
+            placeholder="What stayed with you?"
+          />
+        </div>
+        
         {saveError && <p role="alert">{saveError}</p>}
 
         <div className="log-reading-actions">

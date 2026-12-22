@@ -33,7 +33,8 @@
     font-weight: 600;
 }
 
-.log-reading-field input {
+.log-reading-field input,
+.log-reading-field textarea {
     width: 100%;
     padding: 12px;
 
@@ -45,7 +46,8 @@
     font: inherit;
 }
 
-.log-reading-field input:focus-visible {
+.log-reading-field input:focus-visible,
+.log-reading-field textarea:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
@@ -78,4 +80,10 @@
 
     font-size: 15px;
     cursor: pointer;
+}
+
+/* 允许上下调整输入框高度，避免横向拖动撑破弹窗 */
+.log-reading-field textarea {
+    resize: vertical;
+    line-height: 1.5;
 }

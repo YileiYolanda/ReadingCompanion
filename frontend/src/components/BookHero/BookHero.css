@@ -126,3 +126,18 @@
         width: 100%;
     }
 }
+/* 最新摘录保留换行，长句不会撑出信息区域 */
+.book-hero-quote {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+.book-hero-quote h2 {
+    font-size: var(--font-h2);
+    margin-bottom: 12px;
+}
+.book-hero-quote blockquote {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}

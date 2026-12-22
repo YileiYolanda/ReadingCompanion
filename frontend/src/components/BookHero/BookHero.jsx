@@ -28,12 +28,29 @@ function BookHero({ book }) {
     }
   });
 
+  // 读取最近一条非空摘录；以后只保存页码也不会清空它。
+  const [latestQuote, setLatestQuote] = useState(() => {
+    try {
+      const sessions = loadReadingSessions().filter(
+        (session) => session.quotes?.some((quote) => typeof quote === "string" && quote.trim())
+      );
+      return getLatestReadingSession(book.id, sessions)?.quotes.find(
+        (quote) => typeof quote === "string" && quote.trim()
+      ) ?? "";
+    } catch {
+      return "";
+    }
+  });
+
   // 保存失败时显示的错误信息
   const [saveError, setSaveError] = useState("");
 
   // 输入框中的草稿，点击 Save 后才保存
   const [draftPage, setDraftPage] = useState("");
-
+  // 本次阅读的感想草稿；只有点击 Save 才保存
+  const [draftReflection, setDraftReflection] = useState("");
+  // 本次摘录的草稿，取消后不保存
+  const [draftQuote, setDraftQuote] = useState("");
   // 所有 Hook 都调用完之后，再判断是否提前返回
   if (currentPage === null) {
     return (
@@ -56,6 +73,9 @@ function BookHero({ book }) {
   function openLogDialog() {
     setSaveError("");
     setDraftPage(String(currentPage));
+    // 每次打开都开始一条新记录，不重复带入上次感想
+    setDraftReflection("");
+    setDraftQuote("");
     logDialogRef.current.showModal();
   }
 
@@ -74,9 +94,10 @@ function BookHero({ book }) {
     }
 
     try {
-      saveReadingSession(book.id, page);
+      saveReadingSession(book.id, page, draftReflection, draftQuote);
       setSaveError("");
       setCurrentPage(page);
+      if (draftQuote.trim()) setLatestQuote(draftQuote.trim());
       logDialogRef.current.close();
     } catch {
       setSaveError("Could not save your reading. Please try again.");
@@ -118,6 +139,11 @@ function BookHero({ book }) {
             Log Reading →
           </button>
         </div>
+        {/* 保存后立即显示摘录，刷新后从历史记录恢复 */}
+        <section className="book-hero-quote" aria-label="Latest quote">
+          <h2>Latest Quote</h2>
+          {latestQuote ? <blockquote>{latestQuote}</blockquote> : <p>No quote yet.</p>}
+        </section>
       </div>
 
       <LogReadingDialog
@@ -125,6 +151,10 @@ function BookHero({ book }) {
         book={book}
         draftPage={draftPage}
         onPageChange={setDraftPage}
+        draftReflection={draftReflection}
+        onReflectionChange={setDraftReflection}
+        draftQuote={draftQuote}
+        onQuoteChange={setDraftQuote}
         onSave={handleSave}
         saveError={saveError}
       />

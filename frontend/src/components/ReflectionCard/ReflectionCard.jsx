@@ -1,34 +1,44 @@
 import "./ReflectionCard.css";
-import readingSessions from "../../data/readingSessions";
+import { loadReadingSessions } from "../../utils/readingStorage";
 import { getLastReflection } from "../../utils/bookUtils";
 
 function ReflectionCard({ book }) {
+  let lastReflection;
 
-  // 获取这本书最近一次包含阅读感想的记录
-  const lastReflection = getLastReflection(book.id, readingSessions);
+  try {
+    // 从浏览器读取记录，而不是读取固定的示例数据
+    const sessions = loadReadingSessions();
 
-  // 提取阅读感想，如果没有记录则返回 undefined
+    // 跳过没有感想的记录，找到当前书籍最新的非空感想
+    lastReflection = getLastReflection(book.id, sessions);
+  } catch {
+    return (
+      <section className="reflection-card">
+        <p role="alert">
+          Could not load your reflection. Please refresh and try again.
+        </p>
+      </section>
+    );
+  }
+
   const reflection = lastReflection?.reflection;
 
   return (
     <section className="reflection-card">
       {reflection ? (
-        // 如果有阅读感想，则显示感想内容和书籍信息
         <>
-          <blockquote>
-            "{reflection}"
-          </blockquote>
+          {/* 显示保存的感想 */}
+          <blockquote>{reflection}</blockquote>
 
+          {/* 标明这条感想对应的书籍 */}
           <p>
             You wrote this while reading{" "}
             <strong>{book.title}</strong>.
           </p>
         </>
       ) : (
-        // 如果没有阅读感想，则显示提示信息
         <p>No reflection yet.</p>
       )}
-
     </section>
   );
 }

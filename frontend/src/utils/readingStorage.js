@@ -18,7 +18,15 @@ export function loadReadingSessions() {
   return sessions;
 }
 
-export function saveReadingSession(bookId, pageReached) {
+// 保存一条阅读记录。
+// reflection 默认是空字符串，因此只记录页码也可以。
+export function saveReadingSession(
+  bookId,
+  pageReached,
+  reflection = "",
+  quote = ""
+) {
+  // 读取已有记录，新增时保留阅读历史
   const sessions = loadReadingSessions();
 
   const newSession = {
@@ -26,14 +34,20 @@ export function saveReadingSession(bookId, pageReached) {
     bookId,
     createdAt: new Date().toISOString(),
     pageReached,
-    reflection: "",
-    quotes: [],
+
+    // 去掉文字首尾空白；不影响正文内部的换行
+    reflection: reflection.trim(),
+
+    // 每次可摘录一句；空白不生成摘录，数组方便以后支持多句。
+    quotes: quote.trim() ? [quote.trim()] : [],
   };
 
+  // localStorage 只能存字符串，所以先转换为 JSON
   localStorage.setItem(
     STORAGE_KEY,
     JSON.stringify([...sessions, newSession])
   );
 
+  // 返回新记录，供调用它的组件更新页面
   return newSession;
 }
