@@ -1,0 +1,12 @@
+.book-cover-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 2 / 3;
+    padding: 16px;
+    background: var(--color-background);
+    color: var(--color-text);
+    text-align: center;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}

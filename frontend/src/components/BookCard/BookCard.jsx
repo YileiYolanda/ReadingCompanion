@@ -1,3 +1,4 @@
+import BookCover from "../BookCover/BookCover";
 import "./BookCard.css";
 import { Link } from "react-router-dom";
 
@@ -13,11 +14,7 @@ function BookCard({ book }) {
       to={`/book/${book.id}`}
       className="book-card"
     >
-      <img
-        className="book-card-cover"
-        src={book.cover}
-        alt={book.title}
-      />
+      <BookCover book={book} className="book-card-cover" />
 
       <h3>{book.title}</h3>
 
