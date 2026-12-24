@@ -34,7 +34,8 @@
 }
 
 .log-reading-field input,
-.log-reading-field textarea {
+.log-reading-field textarea,
+.log-reading-field select {
     width: 100%;
     padding: 12px;
 
@@ -47,7 +48,8 @@
 }
 
 .log-reading-field input:focus-visible,
-.log-reading-field textarea:focus-visible {
+.log-reading-field textarea:focus-visible,
+.log-reading-field select:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
@@ -87,3 +89,5 @@
     resize: vertical;
     line-height: 1.5;
 }
+/* 小屏幕弹窗内容较长时，在弹窗内部滚动 */
+.log-reading-dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }

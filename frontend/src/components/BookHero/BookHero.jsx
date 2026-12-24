@@ -1,3 +1,4 @@
+import BookCover from "../BookCover/BookCover";
 import "./BookHero.css";
 import { useRef, useState } from "react";
 import {
@@ -106,11 +107,7 @@ function BookHero({ book }) {
 
   return (
     <section className="book-hero">
-      <img
-        src={book.cover}
-        alt={book.title}
-        className="book-hero-cover"
-      />
+      <BookCover book={book} className="book-hero-cover" />
 
       <div className="book-meta">
         <h1>{book.title}</h1>

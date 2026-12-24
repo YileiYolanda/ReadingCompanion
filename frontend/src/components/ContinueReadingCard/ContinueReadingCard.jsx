@@ -1,3 +1,4 @@
+import BookCover from "../BookCover/BookCover";
 import "./ContinueReadingCard.css";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -130,11 +131,7 @@ function ContinueReadingCard({ book, onReadingSaved }) {
         onClick={() => navigate(`/book/${book.id}`)}
       >
         {/* 书籍封面 */}
-        <img
-          className="continue-book-cover"
-          src={book.cover}
-          alt={book.title}
-        />
+        <BookCover book={book} className="continue-book-cover" />
 
         <div className="book-info">
           {/* 书名和作者 */}
