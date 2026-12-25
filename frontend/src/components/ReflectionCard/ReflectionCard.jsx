@@ -1,16 +1,16 @@
 import "./ReflectionCard.css";
 import { loadReadingSessions } from "../../utils/readingStorage";
-import { getLastReflection } from "../../utils/bookUtils";
+import { getLatestLibraryReflection } from "../../utils/bookUtils";
 
-function ReflectionCard({ book }) {
+function ReflectionCard({ books }) {
   let lastReflection;
 
   try {
     // 从浏览器读取记录，而不是读取固定的示例数据
     const sessions = loadReadingSessions();
 
-    // 跳过没有感想的记录，找到当前书籍最新的非空感想
-    lastReflection = getLastReflection(book.id, sessions);
+    // 从整个书架中找最新的非空感想，包括已经读完的书。
+    lastReflection = getLatestLibraryReflection(books, sessions);
   } catch {
     return (
       <section className="reflection-card">
@@ -22,6 +22,7 @@ function ReflectionCard({ book }) {
   }
 
   const reflection = lastReflection?.reflection;
+  const book = books.find((item) => item.id === lastReflection?.bookId);
 
   return (
     <section className="reflection-card">
