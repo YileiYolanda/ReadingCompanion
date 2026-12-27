@@ -23,3 +23,9 @@
 .home .reflection-card {
     margin-top: 0;
 }
+/* 多本正在阅读的书纵向排列，沿用每张卡片的手机布局 */
+.home-reading-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
