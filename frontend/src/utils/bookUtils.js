@@ -73,3 +73,15 @@ export function getLastReflection(bookId, readingSessions){
   //获取最新记录
   return getLatestReadingSession(bookId, reflectionSessions); 
 }
+// 首页跨书籍查找感想：忽略空白、无效日期以及不在书架中的记录。
+// 时间相同时选择数组中后加入的记录，不改变原始数组顺序。
+export function getLatestLibraryReflection(books, sessions) {
+  const bookIds = new Set(books.map((book) => book.id));
+  return sessions.reduce((latest, session) => {
+    if (!bookIds.has(session.bookId) ||
+        typeof session.reflection !== "string" || !session.reflection.trim()) return latest;
+    const time = Date.parse(session.createdAt);
+    if (!Number.isFinite(time)) return latest;
+    return !latest || time >= Date.parse(latest.createdAt) ? session : latest;
+  }, null);
+}

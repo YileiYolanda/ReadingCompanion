@@ -44,3 +44,4 @@
 /* 数量与添加入口放在同一行，窄屏允许换行 */
 .library-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
 .library-toolbar .library-summary { margin: 0; }
+.library-actions { display: flex; gap: 12px; flex-wrap: wrap; }
