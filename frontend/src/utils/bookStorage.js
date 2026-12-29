@@ -1,6 +1,7 @@
 import initialBooks from "../data/books";
 
-const STORAGE_KEY = "reading-companion-books";
+export const BOOKS_STORAGE_KEY = "reading-companion-books";
+const STORAGE_KEY = BOOKS_STORAGE_KEY;
 const statuses = ["reading", "finished", "wishlist"];
 
 // 没有本地数据时沿用示例书架；读取失败交给页面提示，不覆盖旧数据。

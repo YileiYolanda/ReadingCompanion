@@ -1,6 +1,7 @@
 import initialSessions from "../data/readingSessions";
 
-const STORAGE_KEY = "reading-companion-sessions";
+export const SESSIONS_STORAGE_KEY = "reading-companion-sessions";
+const STORAGE_KEY = SESSIONS_STORAGE_KEY;
 
 export function loadReadingSessions() {
   const saved = localStorage.getItem(STORAGE_KEY);

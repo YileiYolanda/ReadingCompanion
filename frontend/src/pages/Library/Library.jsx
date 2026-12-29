@@ -5,9 +5,11 @@ import { exportBackup } from "../../utils/exportBackup";
 import BookCard from "../../components/BookCard/BookCard";
 import Button from "../../components/Button/Button";
 import AddBookDialog from "../../components/AddBookDialog/AddBookDialog";
+import ImportBackupDialog from "../../components/ImportBackupDialog/ImportBackupDialog";
 
 function Library() {
   const dialogRef = useRef(null);
+  const importDialogRef = useRef(null);
   const [exportError, setExportError] = useState("");
   // 读取失败时提示用户，避免下载不完整的备份。
   function handleExport() {
@@ -31,6 +33,7 @@ function Library() {
           {books.length} {books.length === 1 ? "book" : "books"} in your library
         </p>
         <div className="library-actions">
+          <Button type="button" onClick={() => importDialogRef.current.showModal()}>Import Backup</Button>
           <Button type="button" onClick={handleExport}>Export Backup</Button>
           <Button type="button" onClick={() => dialogRef.current.showModal()}>Add Book</Button>
         </div>
@@ -43,6 +46,7 @@ function Library() {
       {books.length === 0 && <p>Your library is empty. Add your first book.</p>}
       {/* 保存后更新 React 状态，数量与书架立即刷新 */}
       <AddBookDialog dialogRef={dialogRef} onSaved={setBooks} />
+      <ImportBackupDialog dialogRef={importDialogRef} onRestored={setBooks} />
     </main>
   );
 }
