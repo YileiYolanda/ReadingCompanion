@@ -1,4 +1,6 @@
 .floating-button {
+  display: grid;
+  place-items: center;
   position: fixed;
 
   right: 40px;

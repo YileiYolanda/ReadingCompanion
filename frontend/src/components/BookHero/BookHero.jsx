@@ -12,7 +12,7 @@ import {
 } from "../../utils/bookUtils";
 import LogReadingDialog from "../LogReadingDialog/LogReadingDialog";
 
-function BookHero({ book }) {
+function BookHero({ book, onReadingSaved }) {
   // 引用弹窗元素，用于打开和关闭弹窗
   const logDialogRef = useRef(null);
 
@@ -100,6 +100,7 @@ function BookHero({ book }) {
       setCurrentPage(page);
       if (draftQuote.trim()) setLatestQuote(draftQuote.trim());
       logDialogRef.current.close();
+      onReadingSaved?.();
     } catch {
       setSaveError("Could not save your reading. Please try again.");
     }

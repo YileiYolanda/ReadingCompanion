@@ -1,0 +1,15 @@
+.reading-history {
+    margin-top: 24px;
+    padding: 24px;
+    background: var(--color-surface);
+    border-radius: 20px;
+}
+.reading-history h2 { font-size: var(--font-h2); margin-bottom: 16px; }
+.reading-history ul { list-style: none; }
+.reading-history li { padding: 16px 0; border-top: 1px solid var(--color-border); }
+.reading-history .history-note, .reading-history blockquote {
+    margin-top: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.reading-history blockquote { color: var(--color-text-secondary); font-style: italic; }

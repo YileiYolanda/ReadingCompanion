@@ -10,14 +10,16 @@ function AddBookDialog({ dialogRef, onSaved }) {
     const form = event.currentTarget;
     // FormData 通过输入框的 name 收集这次填写的数据。
     const fields = Object.fromEntries(new FormData(form));
+    let books;
     try {
-      const books = addBook(fields);
-      onSaved(books);
-      dialogRef.current.close();
+      books = addBook(fields);
     } catch {
       // 保存失败时保留输入，不关闭弹窗，也不假装添加成功。
       setError("Could not add the book. Check the fields and try again.");
+      return;
     }
+    dialogRef.current.close();
+    onSaved?.(books);
   }
 
   return (

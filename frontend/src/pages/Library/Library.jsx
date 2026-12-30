@@ -24,26 +24,26 @@ function Library() {
   const [books, setBooks] = useState(() => {
     try { return loadBooks(); } catch { return null; }
   });
-  if (books === null) return <main className="library"><p role="alert">Could not load your library. Please refresh and try again.</p></main>;
-
   return (
     <main className="library">
       <div className="library-toolbar">
         <p className="library-summary">
-          {books.length} {books.length === 1 ? "book" : "books"} in your library
+          {books === null ? "Library unavailable" : `${books.length} ${books.length === 1 ? "book" : "books"} in your library`}
         </p>
         <div className="library-actions">
           <Button type="button" onClick={() => importDialogRef.current.showModal()}>Import Backup</Button>
-          <Button type="button" onClick={handleExport}>Export Backup</Button>
-          <Button type="button" onClick={() => dialogRef.current.showModal()}>Add Book</Button>
+          <Button type="button" disabled={books === null} onClick={handleExport}>Export Backup</Button>
+          <Button type="button" disabled={books === null} onClick={() => dialogRef.current.showModal()}>Add Book</Button>
         </div>
       </div>
       {exportError && <p role="alert">{exportError}</p>}
+      {/* 书架读取失败时仍允许从备份恢复。 */}
+      {books === null && <p role="alert">Could not load your library. You can restore a backup.</p>}
       {/* 遍历所有书籍，生成书籍卡片 */}
       <div className="book-grid">
-        {books.map((book) => <BookCard key={book.id} book={book} />)}
+        {books?.map((book) => <BookCard key={book.id} book={book} />)}
       </div>
-      {books.length === 0 && <p>Your library is empty. Add your first book.</p>}
+      {books?.length === 0 && <p>Your library is empty. Add your first book.</p>}
       {/* 保存后更新 React 状态，数量与书架立即刷新 */}
       <AddBookDialog dialogRef={dialogRef} onSaved={setBooks} />
       <ImportBackupDialog dialogRef={importDialogRef} onRestored={setBooks} />
