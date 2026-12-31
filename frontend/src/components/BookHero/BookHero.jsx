@@ -52,6 +52,8 @@ function BookHero({ book, onReadingSaved }) {
   const [draftReflection, setDraftReflection] = useState("");
   // 本次摘录的草稿，取消后不保存
   const [draftQuote, setDraftQuote] = useState("");
+  // 阅读时长以分钟输入，留空表示未记录。
+  const [draftDuration, setDraftDuration] = useState("");
   // 所有 Hook 都调用完之后，再判断是否提前返回
   if (currentPage === null) {
     return (
@@ -77,6 +79,7 @@ function BookHero({ book, onReadingSaved }) {
     // 每次打开都开始一条新记录，不重复带入上次感想
     setDraftReflection("");
     setDraftQuote("");
+    setDraftDuration("");
     logDialogRef.current.showModal();
   }
 
@@ -95,7 +98,7 @@ function BookHero({ book, onReadingSaved }) {
     }
 
     try {
-      saveReadingSession(book.id, page, draftReflection, draftQuote);
+      saveReadingSession(book.id, page, draftReflection, draftQuote, draftDuration);
       setSaveError("");
       setCurrentPage(page);
       if (draftQuote.trim()) setLatestQuote(draftQuote.trim());
@@ -153,6 +156,8 @@ function BookHero({ book, onReadingSaved }) {
         onReflectionChange={setDraftReflection}
         draftQuote={draftQuote}
         onQuoteChange={setDraftQuote}
+        draftDuration={draftDuration}
+        onDurationChange={setDraftDuration}
         onSave={handleSave}
         saveError={saveError}
       />

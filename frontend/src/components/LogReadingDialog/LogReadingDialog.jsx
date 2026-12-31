@@ -10,6 +10,8 @@ function LogReadingDialog({
   onReflectionChange,
   draftQuote,
   onQuoteChange,
+  draftDuration,
+  onDurationChange,
   onSave,
   saveError,
 }) {
@@ -47,6 +49,13 @@ function LogReadingDialog({
           <small id={hintId}>
             Enter a page from 0 to {book.totalPages}.
           </small>
+        </div>
+
+        {/* 阅读时长选填，单位为分钟。 */}
+        <div className="log-reading-field">
+          <label htmlFor={`${id}-duration`}>Reading time in minutes (optional)</label>
+          <input id={`${id}-duration`} name="durationMinutes" type="number" min="1" step="1"
+            value={draftDuration} onChange={(event) => onDurationChange(event.target.value)} />
         </div>
 
         {/* 摘录保存书中原句，与自己的感想分开记录 */}

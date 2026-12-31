@@ -14,6 +14,7 @@ function Header() {
                 <NavLink to="/library">
                     My Library
                 </NavLink>
+                <NavLink to="/statistics">Statistics</NavLink>
             </nav>
         </header>
     );

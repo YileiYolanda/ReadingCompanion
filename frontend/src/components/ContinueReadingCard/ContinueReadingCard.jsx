@@ -32,6 +32,8 @@ function ContinueReadingCard({ book, onReadingSaved }) {
   const [draftReflection, setDraftReflection] = useState("");
   // 本次摘录的草稿，取消后不保存
   const [draftQuote, setDraftQuote] = useState("");
+  // 阅读时长草稿，取消时不保存。
+  const [draftDuration, setDraftDuration] = useState("");
   // 保存失败时，在弹窗里显示错误信息
   const [saveError, setSaveError] = useState("");
 
@@ -80,6 +82,7 @@ function ContinueReadingCard({ book, onReadingSaved }) {
     // 每次打开都开始一条新记录，不重复带入上次感想
     setDraftReflection("");
     setDraftQuote("");
+    setDraftDuration("");
     setSaveError("");
     dialogRef.current.showModal();
   }
@@ -104,7 +107,7 @@ function ContinueReadingCard({ book, onReadingSaved }) {
 
     try {
       // 先写入 localStorage；失败时会跳到 catch
-      const newSession = saveReadingSession(book.id, page, draftReflection, draftQuote);
+      const newSession = saveReadingSession(book.id, page, draftReflection, draftQuote, draftDuration);
 
       // localStorage 不会自动更新 React 界面，
       // 所以还需要更新状态，让页码、进度和日期立即变化
@@ -175,6 +178,8 @@ function ContinueReadingCard({ book, onReadingSaved }) {
         onReflectionChange={setDraftReflection}
         draftQuote={draftQuote}
         onQuoteChange={setDraftQuote}
+        draftDuration={draftDuration}
+        onDurationChange={setDraftDuration}
         onSave={handleSave}
         saveError={saveError}
       />

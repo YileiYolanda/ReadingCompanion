@@ -19,6 +19,7 @@ function ReadingHistory({ bookId }) {
             <li key={session.id ?? index}>
               <p><time dateTime={session.createdAt}>{new Date(session.createdAt).toLocaleDateString("en-US", { dateStyle: "medium" })}</time> · Page {session.pageReached}</p>
               {/* 感想和摘录分别展示，空内容不占空间。 */}
+              {session.durationMinutes != null && <p>{session.durationMinutes} min read</p>}
               {session.reflection?.trim() && <p className="history-note">{session.reflection}</p>}
               {Array.isArray(session.quotes) && session.quotes.map((quote, i) => <blockquote key={i}>{quote}</blockquote>)}
             </li>
