@@ -23,6 +23,7 @@ export function validateBackup(data) {
       typeof session.createdAt !== "string" || !Number.isFinite(Date.parse(session.createdAt)) ||
       !Number.isSafeInteger(session.pageReached) || session.pageReached < 0 || session.pageReached > book.totalPages ||
       typeof session.reflection !== "string" || !Array.isArray(session.quotes) ||
+      (session.durationMinutes != null && (!Number.isSafeInteger(session.durationMinutes) || session.durationMinutes < 1)) ||
       session.quotes.some((quote) => typeof quote !== "string")) throw new Error("Invalid reading records.");
   }
   return data;

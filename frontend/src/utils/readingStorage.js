@@ -25,8 +25,14 @@ export function saveReadingSession(
   bookId,
   pageReached,
   reflection = "",
-  quote = ""
+  quote = "",
+  durationMinutes = ""
 ) {
+  // 时长选填，空值表示没有记录；填写时必须为正整数分钟。
+  const minutes = durationMinutes === "" ? null : Number(durationMinutes);
+  if (minutes !== null && (!Number.isSafeInteger(minutes) || minutes < 1)) {
+    throw new Error("Invalid reading duration");
+  }
   // 读取已有记录，新增时保留阅读历史
   const sessions = loadReadingSessions();
 
@@ -35,6 +41,7 @@ export function saveReadingSession(
     bookId,
     createdAt: new Date().toISOString(),
     pageReached,
+    durationMinutes: minutes,
 
     // 去掉文字首尾空白；不影响正文内部的换行
     reflection: reflection.trim(),
